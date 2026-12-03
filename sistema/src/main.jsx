@@ -4,6 +4,7 @@ import { supabase } from './supabase';
 import { getRole } from './roles';
 import AppBoundary from './AppBoundary';
 import './styles.css';
+const Invite=lazy(()=>import('./Invite'));
 const Manager = lazy(() => import('./Manager'));
 const Reception = lazy(() => import('./Reception'));
 const Kitchen = lazy(() => import('./Kitchen'));
@@ -72,5 +73,5 @@ function App() {
   </main>;
 }
 
-createRoot(document.getElementById('root')).render(<React.StrictMode><AppBoundary><App/></AppBoundary></React.StrictMode>);
+createRoot(document.getElementById('root')).render(<React.StrictMode><AppBoundary>{location.pathname.replace(/\/$/,'')==='/convite'?<Suspense fallback={<p>Abrindo convite…</p>}><Invite/></Suspense>:<App/>}</AppBoundary></React.StrictMode>);
 

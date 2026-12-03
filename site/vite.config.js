@@ -7,7 +7,7 @@ export default defineConfig({
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {
         const url = new URL(req.url, 'http://localhost');
-        if (url.pathname === '/admin' || url.pathname === '/admin/') {
+        if (url.pathname === '/admin' || url.pathname === '/admin/' || /^\/convite\/?$/.test(url.pathname)) {
           req.url = '/admin/index.html' + url.search;
         }
         next();

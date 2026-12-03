@@ -3,5 +3,5 @@
   "installCommand": "npm run setup",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/admin", "destination": "/admin/index.html" }]
+  "rewrites": [{ "source": "/convite", "destination": "/admin/index.html" }, { "source": "/admin", "destination": "/admin/index.html" }]
 }
