@@ -22,6 +22,11 @@ export async function saveRecord(table, values, id) {
 }
 export async function deleteRecord(table, id) {
   if (!tables.includes(table) || table === 'payments' || !id) throw new Error('Invalid deletion');
+  if (table === 'parties') {
+    const {error}=await supabase.rpc('delete_party_with_links',{p_party:id});
+    if(error)throw error;
+    return;
+  }
   const { error } = await supabase.from(table).delete().eq('id', id).select('id').single();
   if (error) throw error;
 }
